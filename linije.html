@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marprom - Podrobnosti linije</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>MARPROM</h2>
+    <nav>
+        <a href="index.html">Domov</a>
+        <a href="rezultati.html" class="active">Vozni red</a>
+        <a href="index.html">Načrtovanje poti</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+</header>
+
+<main>
+    <h1 id="naslov">Podrobnosti linije G1</h1>
+
+    <div class="toolbar">
+        <a class="button" href="rezultati.html">← Nazaj na povezave</a>
+        <h3 id="cas">Odhod 15:35 | Prihod 15:48 | Trajanje 13 min</h3>
+    </div>
+
+    <p>Informativni prikaz – demonstracijski podatki.</p>
+
+    <div class="columns">
+        <section class="panel">
+            <h2>Postajališča in odhodi</h2>
+
+            <ul class="stops">
+                <li><strong id="t1">15:35</strong> Glavna avtobusna postaja</li>
+                <li><strong id="t2">15:39</strong> Center</li>
+                <li><strong id="t3">15:44</strong> Gosposvetska cesta</li>
+                <li><strong id="t4">15:48</strong> Univerza v Mariboru</li>
+            </ul>
+        </section>
+
+        <section class="map">
+            <h2>Prikaz trase na zemljevidu</h2>
+
+            <svg viewBox="0 0 400 250" width="100%">
+                <polyline points="40,50 130,110 260,70 360,190"
+                          fill="none" stroke="#cccccc"
+                          stroke-width="3"/>
+
+                <circle cx="40" cy="50" r="8"/>
+                <circle cx="130" cy="110" r="8"/>
+                <circle cx="260" cy="70" r="8"/>
+                <circle cx="360" cy="190" r="8"/>
+            </svg>
+        </section>
+    </div>
+</main>
+
+<footer id="kontakt">
+    <span>MARPROM | Mestni avtobusni promet</span>
+    <span>Kontakt | Pomoč | Pogoji uporabe</span>
+</footer>
+
+<script>
+    const parametri = new URLSearchParams(window.location.search);
+    const linija = parametri.get("linija") || "G1";
+
+    const vozniRed = {
+        G1: ["15:35", "15:39", "15:44", "15:48", 13],
+        G2: ["15:42", "15:47", "15:53", "15:59", 17],
+        G3: ["15:50", "15:56", "16:03", "16:10", 20]
+    };
+
+    const izbrana = Object.hasOwn(vozniRed, linija) ? linija : "G1";
+    const p = vozniRed[izbrana];
+
+    document.getElementById("naslov").textContent =
+        "Podrobnosti linije " + izbrana;
+
+    document.getElementById("cas").textContent =
+        "Odhod " + p[0] + " | Prihod " + p[3] +
+        " | Trajanje " + p[4] + " min";
+
+    for (let i = 0; i < 4; i++) {
+        document.getElementById("t" + (i + 1)).textContent = p[i];
+    }
+</script>
+
+</body>
+</html>

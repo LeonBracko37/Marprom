@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marprom - Načrtovanje poti</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>MARPROM</h2>
+    <nav>
+        <a href="index.html">Domov</a>
+        <a href="rezultati.html">Vozni red</a>
+        <a href="index.html" class="active">Načrtovanje poti</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Načrtuj svojo pot</h1>
+    <p>Vnesi začetno in končno postajališče.</p>
+
+    <div class="columns">
+        <form action="rezultati.html">
+            <label>Od</label>
+            <input type="text" name="od" 
+                   value="Glavna avtobusna postaja" required>
+
+            <label>Do</label>
+            <input type="text" name="do"
+                   value="Univerza v Mariboru" required>
+
+            <div class="columns">
+                <div>
+                    <label>Datum</label>
+                    <input type="date" name="datum" required>
+                </div>
+                <div>
+                    <label>Ura odhoda</label>
+                    <input type="time" name="ura" value="15:30" required>
+                </div>
+            </div>
+
+            <button type="submit">POIŠČI POVEZAVE →</button>
+        </form>
+
+        <section class="map">
+            <h2>Zemljevid postajališč</h2>
+            <svg viewBox="0 0 400 250" width="100%">
+                <circle cx="40" cy="30" r="7"/>
+                <circle cx="340" cy="20" r="7"/>
+                <circle cx="230" cy="80" r="7"/>
+                <circle cx="80" cy="200" r="7"/>
+                <circle cx="370" cy="220" r="7"/>
+            </svg>
+        </section>
+    </div>
+</main>
+
+<footer id="kontakt">
+    <span>MARPROM | Mestni avtobusni promet</span>
+    <span>Kontakt | Pomoč | Pogoji uporabe</span>
+</footer>
+
+</body>
+</html>
