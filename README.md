@@ -30,3 +30,8 @@ Nato v preneseni mapi odpremo index.html v spletnem brskalniku.
 Workflow v .github/workflows/pages.yml pripravi in objavi stran
 na GitHub Pages ob spremembah HTML, CSS ali JavaScript datotek
 na veji main.
+
+## Dokumentacija
+
+- [Dokumentacija PDF](dokumentacija/spletna_stran.pdf)
+- [Izvorna koda LaTeX](dokumentacija/spletna_stran.tex)
