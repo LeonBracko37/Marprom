@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marprom - Rezultati povezav</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>MARPROM</h2>
+    <nav>
+        <a href="index.html">Domov</a>
+        <a href="rezultati.html" class="active">Vozni red</a>
+        <a href="index.html">Načrtovanje poti</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Rezultati povezav</h1>
+    <p id="pot">Glavna avtobusna postaja → Univerza v Mariboru</p>
+
+    <div class="toolbar">
+        <a class="button" href="index.html">← Spremeni iskanje</a>
+
+        <div>
+            <label>Razvrsti</label>
+            <select>
+                <option>Najhitrejša povezava</option>
+                <option>Najzgodnejši odhod</option>
+            </select>
+        </div>
+    </div>
+
+    <p>Informativni prikaz povezav – demonstracijski podatki.</p>
+
+    <div class="connection">
+        <span class="line">G1</span>
+        <div>
+            <h2>15:35 → 15:48</h2>
+            <p>Avtobusna postaja → Univerza</p>
+        </div>
+        <span>Trajanje: 13 min</span>
+        <a class="button" href="linije.html?linija=G1">PODROBNOSTI →</a>
+    </div>
+
+    <div class="connection">
+        <span class="line">G2</span>
+        <div>
+            <h2>15:42 → 15:59</h2>
+            <p>Avtobusna postaja → Univerza</p>
+        </div>
+        <span>Trajanje: 17 min</span>
+        <a class="button" href="linije.html?linija=G2">PODROBNOSTI →</a>
+    </div>
+
+    <div class="connection">
+        <span class="line">G3</span>
+        <div>
+            <h2>15:50 → 16:10</h2>
+            <p>Avtobusna postaja → Univerza</p>
+        </div>
+        <span>Trajanje: 20 min</span>
+        <a class="button" href="linije.html?linija=G3">PODROBNOSTI →</a>
+    </div>
+</main>
+
+<footer id="kontakt">
+    <span>MARPROM | Mestni avtobusni promet</span>
+    <span>Kontakt | Pomoč | Pogoji uporabe</span>
+</footer>
+
+<script>
+    const podatki = new URLSearchParams(window.location.search);
+
+    if (podatki.has("od") && podatki.has("do")) {
+        document.getElementById("pot").textContent =
+            podatki.get("od") + " → " +
+            podatki.get("do") + " | " +
+            podatki.get("datum") + ", " +
+            podatki.get("ura");
+    }
+</script>
+
+</body>
+</html>
