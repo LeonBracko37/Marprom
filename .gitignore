@@ -1,0 +1,31 @@
+# Pomozne datoteke LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Sistemske datoteke
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Nastavitve urejevalnika in zacasne datoteke
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Rezultat gradnje spletne strani
+_site/

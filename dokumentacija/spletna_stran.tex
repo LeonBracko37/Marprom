@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[import=sl,main]{slovenian}
+\usepackage[margin=23mm]{geometry}
+\usepackage{graphicx,xcolor,booktabs,tabularx,array,enumitem,listings,fancyhdr,hyperref,xurl}
+\definecolor{accent}{HTML}{275A6D}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+pdftitle={Marprom - Dokumentacija spletne strani},
+pdfauthor={Leon Bracko in Tijan Eisenhut List}}
+\graphicspath{{slike_spletne_strani/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.2}
+\setlist{nosep,leftmargin=*}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,
+keepspaces=true,showstringspaces=false,frame=single}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily MARPROM}
+\fancyhead[R]{\small Dokumentacija spletne strani}
+\fancyfoot[L]{\small Leon Bracko in Tijan Eisenhut List}
+\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\file}[1]{\path{#1}}
+
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\color{accent}\large SPLETNA STRAN IN GITHUB PAGES}\par
+\vspace{7mm}
+{\sffamily\bfseries\Huge Marprom}\par
+\vspace{3mm}
+{\sffamily\LARGE Dokumentacija spletne strani}\par
+\vspace{7mm}
+\textbf{Člana skupine:} Leon Bracko, Tijan Eisenhut List\\
+\textbf{Datum:} 14. december 2026\\
+\textbf{Repozitorij:} \url{https://github.com/LeonBracko37/Marprom}\\
+\textbf{Naslov spletne strani:} \url{https://leonbracko37.github.io/Marprom/}
+
+\section{Opis spletne strani}
+Projekt predstavlja študijski prototip za načrtovanje avtobusnih poti
+v Mariboru. Obiskovalec vnese začetno in končno postajališče, izbere
+datum in uro ter odpre pregled demonstracijskih povezav. Nato lahko
+izbere linijo in pregleda njene postanke, čase ter shemo trase.
+
+Izdelava sledi žičnim modelom iz prejšnje naloge. Strani imajo skupno
+glavo, navigacijo, glavno vsebino in nogo. Uporabljajo temno barvno
+shemo, enotno pisavo ter podobne obrazce, kartice in gumbe.
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Stran} & \textbf{Namen}\\
+\midrule
+\file{index.html} & Začetna stran z obrazcem za načrtovanje poti in shemo postajališč.\\
+\file{rezultati.html} & Seznam treh demonstracijskih povezav z odhodi, prihodi in trajanjem.\\
+\file{linije.html} & Podrobnosti izbrane linije, postajališča, časi in shema trase.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Obseg izvedbe}
+Tri strani prikazujejo osrednji uporabniški tok žičnih modelov.
+Podatki o povezavah G1, G2 in G3 so demonstracijski in ne predstavljajo
+aktualnega voznega reda. SVG-prikaza sta shemi, brez povezave z
+geografskim zemljevidom ali podatki v živo.
+
+Seznam funkcionalnosti prejšnje naloge opisuje širšo zamisel sistema.
+Nakup vozovnic, računi, priljubljene vsebine, geolokacija in zamude
+v živo niso vključeni v to statično izvedbo. Izbirnik razvrščanja na
+strani rezultatov je del vmesnika in še ne spreminja vrstnega reda kartic.
+
+\newpage
+\section{Tehnični del}
+\subsection{Struktura projekta}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{65mm}X@{}}
+\toprule
+\textbf{Mapa ali datoteka} & \textbf{Namen}\\
+\midrule
+\file{index.html}, \file{rezultati.html}, \file{linije.html} & Vsebina treh spletnih strani.\\
+\file{style.css} & Skupne barve, pisave, razmiki, glava, navigacija, obrazci, kartice in noga.\\
+\file{.gitignore} & Izključitev pomožnih LaTeX datotek, sistemskih datotek, nastavitev urejevalnika in mape \file{_site/}.\\
+\file{.github/workflows/pages.yml} & Priprava in objava statične strani z GitHub Actions.\\
+\file{README.md} & Kratek opis projekta, podstrani, lokalni ogled in povezava do objave.\\
+\file{oddaja.txt} & Povezava do repozitorija za oddajo v učilnico.\\
+\file{dokumentacija/spletna_stran.tex} & Izvorna LaTeX dokumentacija te naloge.\\
+\file{dokumentacija/spletna_stran.pdf} & Prevedena dokumentacija.\\
+\file{dokumentacija/slike_spletne_strani/} & Posnetki vseh treh izdelanih strani.\\
+\file{dokumentacija/primerjava_resitev.*} & Dokumentacija pregleda obstoječih rešitev iz prejšnje naloge in pripadajoče slike.\\
+\file{Marprom_wireframe-*.drawio.png} & Izvirni žični modeli in prikaz navigacije.\\
+\file{Funkcionalonostizamarporm.md} & Seznam načrtovanih funkcionalnosti prejšnje naloge.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Tehnologije in orodja}
+HTML5 določa vsebino in strukturo. Vse strani uporabljajo zunanjo
+datoteko \file{style.css}. CSS Grid in Flexbox urejata postavitev;
+pravilo za ozke zaslone prerazporedi stolpce in kartice navpično.
+JavaScript je vključen neposredno v \file{rezultati.html} in
+\file{linije.html}. SVG je zapisan v HTML. Zunanje knjižnice,
+podatkovna baza in aplikacijski strežnik niso potrebni.
+
+Git CLI je namenjen kloniranju, vejam, commitom, združevanju in
+pošiljanju sprememb. GitHub hrani repozitorij, GitHub Actions pripravi
+objavo, GitHub Pages pa gosti statične datoteke. Dokumentacija je
+izdelana v LaTeXu; posnetki prikazujejo lokalno odprte izvorne strani.
+
+\subsection{Povezanost strani}
+Povezavi Domov in Načrtovanje poti odpreta \file{index.html};
+Vozni red odpre \file{rezultati.html}. Obrazec z metodo GET pošlje
+vnesene podatke na rezultate, gumbi Podrobnosti pa odprejo
+\file{linije.html} s parametrom \file{linija}. Povezava Kontakt
+premakne pogled do noge trenutne strani.
+
+\newpage
+\subsection{Prenos in lokalni ogled}
+V terminalu ali Git Bashu izvedemo:
+\begin{lstlisting}
+git clone https://github.com/LeonBracko37/Marprom.git
+cd Marprom
+\end{lstlisting}
+Nato v brskalniku odpremo \file{index.html}. Omogočen mora biti
+JavaScript za izpis iskalnih podatkov in spremembo izbrane linije.
+Namestitev dodatnih knjižnic ni potrebna. Po želji lahko stran
+odpremo prek lokalnega strežnika:
+\begin{lstlisting}
+python -m http.server 8000
+\end{lstlisting}
+V tem primeru odpremo \url{http://localhost:8000}; strežnik ustavimo
+s Ctrl+C. Kjer je ukaz poimenovan \file{python3}, ga uporabimo namesto
+\file{python}.
+
+\subsection{Git in sodelovanje}
+Vsak član uporablja svoj klon in svojo vejo. Za del spletne strani
+je uporabljena veja \file{tijanbranch}, za objavo in dokumentacijo
+\file{leonbranch}. Član spremembe zabeleži z opisnimi commiti, jih
+pošlje na svojo oddaljeno vejo in nato združi v \file{main}.
+Pred združevanjem preveri čisto delovno mapo in nove spremembe skupine.
+
+\subsection{GitHub Pages in preverjanje objave}
+V nastavitvah repozitorija je za uporabo pripravljenega workflowa
+treba izbrati Pages in vir GitHub Actions. Workflow se sproži ob
+pushu na \file{main}, kadar se spremenijo HTML, CSS, JavaScript,
+mapa \file{assets/} ali sam workflow; možen je tudi ročni zagon.
+Pripravi mapo \file{_site/}, vanjo kopira javne datoteke in zapiše
+identifikator commita v \file{verzija.txt}. Nato uradne akcije
+GitHub Pages naložijo in objavijo pripravljeno vsebino.
+
+Končno preverjanje izvedemo po združitvi in pushu na \file{main}:
+v zavihku Actions počakamo na uspešen zagon, odpremo javno stran ter
+preverimo vse tri podstrani. Za preizkus samodejne objave naredimo
+vidno spremembo HTML, jo commitamo in pošljemo na \file{main}.
+Na objavljeni strani preverimo spremembo, vsebino javne
+\file{verzija.txt} pa primerjamo z izpisom ukaza
+\verb|git rev-parse HEAD|.
+
+\subsection{Prevajanje dokumentacije}
+V mapi \file{dokumentacija/} dvakrat izvedemo:
+\begin{lstlisting}
+pdflatex -interaction=nonstopmode spletna_stran.tex
+\end{lstlisting}
+Potrebujemo TeX Live ali MiKTeX s paketi iz uvoda dokumenta.
+Drugo prevajanje uredi sklice na slike. PDF in slike vključimo v Git;
+pomožne datoteke izključi \file{.gitignore}.
+
+\newpage
+\section{Navodila za uporabo}
+\subsection{Načrtovanje poti}
+Začetna stran (slika~\ref{fig:index}) vsebuje obrazec na levi in
+shemo postajališč na desni. Obiskovalec v polji Od in Do vnese
+postajališči, izbere datum ter uro odhoda in pritisne
+\textbf{Poišči povezave}. Vsa štiri polja so obvezna.
+
+Za prikazani preizkus uporabimo pot Glavna avtobusna postaja
+do Univerze v Mariboru, datum 14.\ 12.\ 2026 in uro 15:30.
+Ob oddaji se odpre stran z rezultati; podatki so vključeni
+v njen URL. Shema na desni predstavlja postavitev točk, brez
+geografskih podatkov.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{index.png}
+\caption{Začetna stran z izpolnjenim obrazcem za načrtovanje poti.}
+\label{fig:index}
+\end{figure}
+
+Glavna navigacija omogoča odpiranje domače strani in voznega reda.
+Kontakt premakne pogled do noge. Gumb za iskanje je običajen
+gumb obrazca; vnos lahko oddamo tudi s tipko Enter.
+
+\newpage
+\subsection{Rezultati povezav}
+Rezultati (slika~\ref{fig:rezultati}) v naslovnem delu izpišejo
+vneseno pot, datum in uro. JavaScript prebere URL-parametre
+\file{od}, \file{do}, \file{datum} in \file{ura} ter jih vstavi
+v besedilo z \file{textContent}. Ob neposrednem odprtju strani
+se prikaže privzeti opis poti.
+
+Vsaka kartica vsebuje oznako linije, odhod, prihod, opis poti,
+trajanje in gumb \textbf{Podrobnosti}. Prikazane so fiksne
+demonstracijske povezave: G1 15:35--15:48 (13 minut),
+G2 15:42--15:59 (17 minut) in G3 15:50--16:10 (20 minut).
+Vnos drugačne ure teh demonstracijskih časov ne preračuna.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{rezultati.png}
+\caption{Rezultati iskanja s tremi demonstracijskimi povezavami.}
+\label{fig:rezultati}
+\end{figure}
+
+Gumb \textbf{Spremeni iskanje} odpre začetni obrazec, kjer lahko
+obiskovalec vnese drugo pot. Izbirnik Razvrsti ponuja najhitrejšo
+povezavo in najzgodnejši odhod, vendar v tej izvedbi še ne spreminja
+vrstnega reda. Za pregled posamezne linije izberemo njen gumb
+\textbf{Podrobnosti}.
+
+\newpage
+\subsection{Podrobnosti linije}
+Podrobnosti (slika~\ref{fig:linije}) prikažejo oznako izbrane linije,
+odhod, prihod in trajanje. Levi stolpec vsebuje štiri postajališča
+s časi: Glavna avtobusna postaja, Center, Gosposvetska cesta in
+Univerza v Mariboru. Na desni je SVG-shema trase.
+
+Na posnetku je izbrana G2. Parameter \file{linija=G2} določi
+prikazane čase 15:42, 15:47, 15:53 in 15:59. Ob neposrednem
+odprtju brez parametra oziroma pri neznani oznaki se prikaže G1.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{linije.png}
+\caption{Podrobnosti demonstracijske linije G2 s postanki in shemo trase.}
+\label{fig:linije}
+\end{figure}
+
+Gumb \textbf{Nazaj na povezave} odpre privzeto stran rezultatov.
+Za novo pot se prek navigacije vrnemo na načrtovanje poti.
+Na ozkem zaslonu se stolpci in kartice zložijo navpično;
+vsebina in povezave ostanejo dostopne.
+
+\subsection{Dokumentacija in oddaja}
+V repozitorij vključimo ta PDF, pripadajočo datoteko
+\file{spletna_stran.tex} in vse tri slike v mapi
+\file{slike_spletne_strani/}. Po končni objavi in preverjanju
+eden od članov v spletno učilnico odda \file{oddaja.txt},
+ki vsebuje povezavo do repozitorija.
+\end{document}
